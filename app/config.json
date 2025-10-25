@@ -1,6 +1,18 @@
 {
   "resources": {
     "models": {
+      "building": {
+        "path" : "building/cartoon_building.obj",
+        "flip_uvs": true
+      },
+      "road": {
+        "path": "road/road.obj",
+        "flip_uvs": false
+      },
+      "lamp": {
+        "path": "lamp/Street_lamp_1.obj",
+        "flip_uvs": true
+      }
     }
   },
   "window": {
