@@ -45,7 +45,7 @@ void BloomController::initialize() {
     glDrawBuffers(2, attachments);
 
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-        spdlog::info("Framebuffer not complete!");
+        throw util::EngineError(util::EngineError::Type::ConfigurationError, "Framebuffer not complete!");
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
 
@@ -63,7 +63,7 @@ void BloomController::initialize() {
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_pingpong_color_buffers[i], 0);
 
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-            spdlog::info("Framebuffer not complete!");
+            throw util::EngineError(util::EngineError::Type::ConfigurationError, "Framebuffer not complete!");
     }
 
     m_shader_blur->use();
