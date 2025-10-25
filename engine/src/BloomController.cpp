@@ -2,18 +2,18 @@
 // Created by nikola on 10/23/25.
 //
 
-#include "../../engine/libs/glad/include/glad/glad.h"
+#include <glad/glad.h>
 
-#include <BloomController.hpp>
 #include <GL/gl.h>
+#include <engine/graphics/BloomController.hpp>
 #include <engine/platform/PlatformController.hpp>
 #include <engine/resources/ResourcesController.hpp>
 #include <spdlog/spdlog.h>
 
-namespace app {
+namespace engine::graphics {
 void BloomController::initialize() {
-    auto platform = get<engine::platform::PlatformController>();
-    auto resources = get<engine::resources::ResourcesController>();
+    auto platform = get<platform::PlatformController>();
+    auto resources = get<resources::ResourcesController>();
     m_shader_blur = resources->shader("blur");
     m_shader_bloom_final = resources->shader("bloom_final");
 

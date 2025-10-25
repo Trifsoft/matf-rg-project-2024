@@ -7,8 +7,8 @@
 #include <engine/core/Controller.hpp>
 #include <engine/resources/Shader.hpp>
 
-namespace app {
-    class BloomController: public engine::core::Controller {
+namespace engine::graphics {
+    class BloomController: public core::Controller {
         unsigned int m_pingpong_fbo[2] = { 0, 0 };
         unsigned int m_color_buffers[2] = { 0, 0 };
         unsigned int m_pingpong_color_buffers[2] = { 0, 0 };
@@ -16,8 +16,8 @@ namespace app {
         float m_exposure = 2.0f;
         unsigned int m_quad_vao = 0;
         unsigned int m_quad_vbo = 0;
-        engine::resources::Shader* m_shader_blur = nullptr;
-        engine::resources::Shader* m_shader_bloom_final = nullptr;
+        resources::Shader* m_shader_blur = nullptr;
+        resources::Shader* m_shader_bloom_final = nullptr;
         void initialize() override;
         void renderQuad();
 
